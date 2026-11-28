@@ -87,9 +87,9 @@ export function SmartAccounts() {
             meaningful insights, and support better financial decisions.
           </p>
 
-          <div className="mt-10 inline-flex items-center gap-3 -rotate-1 rounded-full bg-white border-2 border-black/[0.85] shadow-[5px_5px_0_rgba(0,0,0,0.85)] px-6 py-3.5 text-left max-w-2xl">
-            <span className="flex items-center justify-center w-9 h-9 rounded-full bg-[#EB8F00] shrink-0">
-              <ShieldCheck className="w-5 h-5 text-white" />
+          <div className="mt-10 inline-flex items-center gap-3 -rotate-1 rounded-full bg-gradient-to-br from-white/80 via-[#EDEEF0]/70 to-[#C9CCD1]/60 backdrop-blur-xl backdrop-saturate-150 border border-white/70 shadow-[0_10px_30px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.9),inset_0_-1px_0_rgba(0,0,0,0.06)] px-6 py-3.5 text-left max-w-2xl">
+            <span className="flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-[#F5F6F7] to-[#B9BDC4] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_6px_rgba(0,0,0,0.15)] shrink-0">
+              <ShieldCheck className="w-5 h-5 text-black/70" />
             </span>
             <p className="text-sm text-black/70 font-medium leading-relaxed">
               Your money is protected. CDIC-eligible deposit protection through our sponsor bank,

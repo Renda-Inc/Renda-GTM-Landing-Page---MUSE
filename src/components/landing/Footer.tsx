@@ -13,7 +13,6 @@ const footerColumns = [
       { label: "Cards & Payments", href: "/personal-banking#cards-payments" },
       { label: "RenPay", href: "/renpay" },
       { label: "Savings & Goals", href: "/personal-banking#savings-goals" },
-      { label: "Interac", href: "/personal-banking#interac" },
     ],
   },
   {

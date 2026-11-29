@@ -37,7 +37,9 @@ import cardFront from "@/assets/card-front.png";
 /* ------------------------------------------------------------------ */
 
 const INK = "#171008";
-const PAPER = "#FAF7F1";
+/* Experiment (2026-11-28): Finix-inspired soft cool-grey canvas replacing plain white,
+   light at the top and deepening gently, so white cards lift off it. */
+const CANVAS = "linear-gradient(180deg, #F4F4F5 0%, #E7E8EB 55%, #E1E2E6 100%)";
 const ORANGE = "#EB8F00";
 
 function Fade({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -74,7 +76,7 @@ function SampleBar({ bottom = false }: { bottom?: boolean }) {
 
 function ConceptNav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-[#FAF7F1]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-[#EDEEF0]/85 backdrop-blur-md">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
         <img src={rendaLogoOrange} alt="Renda" className="h-9 w-auto" />
         <nav className="hidden items-center gap-9 text-[15px] font-medium text-[#171008]/80 lg:flex">
@@ -101,7 +103,7 @@ function ConceptNav() {
 function AlfiePhone() {
   return (
     <div className="relative mx-auto w-[300px] shrink-0 rounded-[44px] border border-black/10 bg-white p-3 shadow-[0_40px_80px_-24px_rgba(23,16,8,0.35)] sm:w-[320px]">
-      <div className="rounded-[34px] bg-[#FAF7F1] px-5 pb-6 pt-5">
+      <div className="rounded-[34px] bg-[#F4F4F5] px-5 pb-6 pt-5">
         <div className="flex items-center justify-between">
           <p className="text-[13px] font-medium text-[#171008]/50">Everyday account</p>
           <Bell size={16} className="text-[#171008]/40" />
@@ -157,7 +159,7 @@ function AlfiePhone() {
 
 function Hero() {
   return (
-    <section className="overflow-hidden" style={{ background: PAPER }}>
+    <section className="overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 pb-16 pt-14 lg:pt-20">
         <Fade className="mx-auto max-w-4xl text-center">
           <p className="inline-flex items-center gap-2 rounded-full border border-[#171008]/10 bg-white px-4 py-1.5 text-[13px] font-medium text-[#171008]/70">
@@ -336,7 +338,7 @@ function LifeAndPlans() {
     { img: beach, title: "Goals you can see", body: "Trips, deposits, rainy days. SenseSave keeps them growing in the background." },
   ];
   return (
-    <section className="bg-white py-24">
+    <section className="py-24">
       <div className="mx-auto max-w-7xl px-6">
         <Fade className="max-w-3xl">
           <h2 className="text-[40px] font-bold leading-[1.05] tracking-tight text-[#171008] sm:text-[52px]">
@@ -440,7 +442,7 @@ function LifeAndPlans() {
 
 function Closing() {
   return (
-    <section className="px-6 pb-24" style={{ background: "#FFFFFF" }}>
+    <section className="px-6 pb-24">
       <Fade>
         <div
           className="relative mx-auto max-w-7xl overflow-hidden rounded-[40px] px-8 py-20 text-center text-white"
@@ -479,7 +481,7 @@ function Closing() {
 
 export function ConceptHome() {
   return (
-    <main className="min-h-screen bg-white font-sans text-[#171008] antialiased">
+    <main className="min-h-screen font-sans text-[#171008] antialiased" style={{ background: CANVAS }}>
       <SampleBar />
       <ConceptNav />
       <Hero />

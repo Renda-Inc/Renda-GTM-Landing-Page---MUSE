@@ -37,9 +37,15 @@ import cardFront from "@/assets/card-front.png";
 /* ------------------------------------------------------------------ */
 
 const INK = "#171008";
-/* Experiment (2026-11-28): Finix-inspired soft cool-grey canvas replacing plain white,
-   light at the top and deepening gently, so white cards lift off it. */
-const CANVAS = "linear-gradient(180deg, #F4F4F5 0%, #E7E8EB 55%, #E1E2E6 100%)";
+/* Experiment (2026-11-28): warm paper canvas with soft pastel glows in the site's own
+   card tints (amber, lavender, blue) washing behind the content. The earlier Finix-style
+   cool grey gradient version is commit efd7255 if we want to return to it. */
+const CANVAS =
+  "radial-gradient(60% 38% at 12% 0%, rgba(253,235,211,0.9) 0%, rgba(253,235,211,0) 60%)," +
+  "radial-gradient(50% 32% at 92% 28%, rgba(241,234,251,0.85) 0%, rgba(241,234,251,0) 60%)," +
+  "radial-gradient(55% 36% at 8% 72%, rgba(224,237,251,0.75) 0%, rgba(224,237,251,0) 60%)," +
+  "radial-gradient(45% 30% at 95% 96%, rgba(223,247,245,0.7) 0%, rgba(223,247,245,0) 60%)," +
+  "linear-gradient(180deg, #FBF8F2 0%, #F6F1E8 100%)";
 const ORANGE = "#EB8F00";
 
 function Fade({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -76,7 +82,7 @@ function SampleBar({ bottom = false }: { bottom?: boolean }) {
 
 function ConceptNav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-[#EDEEF0]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-[#FAF7F1]/85 backdrop-blur-md">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
         <img src={rendaLogoOrange} alt="Renda" className="h-9 w-auto" />
         <nav className="hidden items-center gap-9 text-[15px] font-medium text-[#171008]/80 lg:flex">
@@ -103,7 +109,7 @@ function ConceptNav() {
 function AlfiePhone() {
   return (
     <div className="relative mx-auto w-[300px] shrink-0 rounded-[44px] border border-black/10 bg-white p-3 shadow-[0_40px_80px_-24px_rgba(23,16,8,0.35)] sm:w-[320px]">
-      <div className="rounded-[34px] bg-[#F4F4F5] px-5 pb-6 pt-5">
+      <div className="rounded-[34px] bg-[#FAF7F1] px-5 pb-6 pt-5">
         <div className="flex items-center justify-between">
           <p className="text-[13px] font-medium text-[#171008]/50">Everyday account</p>
           <Bell size={16} className="text-[#171008]/40" />

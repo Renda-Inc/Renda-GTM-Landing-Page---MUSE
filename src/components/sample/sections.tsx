@@ -43,8 +43,9 @@ const INK = "#171008";
    v3: warm greige gradient (b7e2310), the Finix idea in Renda's warm register.
    v4: pale apricot wash (59c890a), pulled from the brand orange.
    v5: lavender mist (c4f5643), pulled from the site's lavender card tint.
-   v6 (current): back to the warm greige gradient (v3 values) at the user's direction. */
-const CANVAS = "linear-gradient(180deg, #FAF6EF 0%, #F3EDE1 55%, #EEE5D6 100%)";
+   v6: back to the warm greige gradient (12f740d) at the user's direction.
+   v7 (current): soft sage tint. */
+const CANVAS = "linear-gradient(180deg, #F3F7F1 0%, #E9F0E6 55%, #DEE9D9 100%)";
 const ORANGE = "#EB8F00";
 
 function Fade({ children, className = "" }: { children: ReactNode; className?: string }) {

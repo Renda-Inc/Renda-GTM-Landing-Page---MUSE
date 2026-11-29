@@ -44,7 +44,8 @@ const INK = "#171008";
    v4: pale apricot wash (59c890a), pulled from the brand orange.
    v5: lavender mist (c4f5643), pulled from the site's lavender card tint.
    v6: back to the warm greige gradient (12f740d) at the user's direction.
-   v7 (current): soft sage tint. */
+   v7: soft sage tint. CHOSEN by the user 2026-11-29 ("this is the one"); this is now
+   the Sample page background, no longer an experiment. */
 const CANVAS = "linear-gradient(180deg, #F3F7F1 0%, #E9F0E6 55%, #DEE9D9 100%)";
 const ORANGE = "#EB8F00";
 

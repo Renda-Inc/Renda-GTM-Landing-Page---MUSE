@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import InteracShowcase from "@/components/personal/InteracShowcase";
 import { useLocation } from "react-router-dom";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
@@ -25,6 +24,7 @@ import lifestyleCafe from "@/assets/lifestyle-cafe-laptop.jpg";
 import lifestyleGathering from "@/assets/lifestyle-casual-gathering.jpg";
 import lifestyleStudying from "@/assets/lifestyle-studying.jpg";
 import cardInHand from "@/assets/card-in-hand.png.asset.json";
+import interacEtransfer from "@/assets/interac-etransfer.jpg";
 import { CardFace, cardVariants } from "@/components/landing/CardShowcase";
 
 
@@ -465,12 +465,18 @@ export default function PersonalBanking() {
               <H2>Built for the way Canada pays.</H2>
               <p className="mt-6 text-base md:text-lg text-black font-medium leading-relaxed">
                 Send and receive Interac e-Transfers just as you always have, now enhanced by
-                Alfie with intelligent categorization, proactive reminders, seamless
-                Auto-deposit, and built-in fraud protection.
+                Alfie with intelligent categorization and proactive reminders.
               </p>
             </div>
 
-            <InteracShowcase />
+            <div className="rounded-3xl overflow-hidden shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]">
+              <img
+                src={interacEtransfer}
+                alt="Sending an Interac e-Transfer"
+                className="w-full h-[264px] lg:h-[396px] object-cover"
+                loading="lazy"
+              />
+            </div>
 
           </div>
         </Fade>

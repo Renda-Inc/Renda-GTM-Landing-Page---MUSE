@@ -41,11 +41,21 @@ export default function WorkingPrinciples() {
           />
         </Fade>
 
-        <div className="mt-12 grid border-t border-border md:grid-cols-2 lg:grid-cols-3">
+        {/* Principles index: numbered editorial rows, the pattern peer fintechs
+            (Linear, Stripe, Mercury) use for how-we-work principles. */}
+        <div className="mt-14 border-t border-border">
           {principles.map((p, index) => (
-            <Fade key={p.title} className={`border-b border-border py-7 md:px-7 ${index % 2 === 0 ? "md:border-r" : ""} lg:border-r lg:last:border-r-0`}>
-              <h3 className="text-lg font-semibold text-foreground">{p.title}</h3>
-              <p className="mt-3 text-[15px] font-medium leading-relaxed text-foreground">{p.desc}</p>
+            <Fade
+              key={p.title}
+              className="group grid items-baseline gap-2 border-b border-border py-8 transition-colors duration-300 hover:bg-black/[0.02] md:grid-cols-[72px_1fr_1.25fr] md:gap-6 md:px-4"
+            >
+              <span className="text-sm font-semibold tracking-[0.18em] text-brand-orange">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="text-xl font-semibold tracking-tight text-foreground md:text-2xl">{p.title}</h3>
+              <p className="max-w-xl text-[15px] font-medium leading-relaxed text-foreground md:text-base">
+                {p.desc}
+              </p>
             </Fade>
           ))}
         </div>

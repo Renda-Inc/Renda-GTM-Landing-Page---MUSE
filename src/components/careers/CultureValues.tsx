@@ -76,7 +76,7 @@ export default function CultureValues() {
 
                 {/* Active: text on a liquid glass layer at the bottom of the photo */}
                 <div
-                  className={`absolute inset-x-4 bottom-4 lg:inset-x-6 lg:bottom-6 rounded-[24px] bg-white/55 backdrop-blur-xl ring-1 ring-white/60 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)] p-6 lg:p-7 text-left transition-all duration-500 ${isActive ? "opacity-100 translate-y-0 delay-200" : "opacity-0 translate-y-4 pointer-events-none"}`}
+                  className={`absolute inset-x-4 bottom-4 lg:inset-x-6 lg:bottom-6 rounded-[24px] bg-white/55 backdrop-blur-xl ring-1 ring-white/60 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)] p-6 lg:p-7 text-left transition-opacity duration-300 ${isActive ? "opacity-100 delay-500" : "opacity-0 pointer-events-none"}`}
                 >
                   <h3 className="text-[#111111] text-[22px] md:text-[26px] font-semibold leading-tight tracking-tight">
                     {v.title}

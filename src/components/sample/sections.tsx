@@ -327,80 +327,6 @@ function AlfieSection() {
   );
 }
 
-/* --------------------------- cards + steps --------------------------- */
-
-const CARD_COLOURS = [
-  { name: "Orange", bg: "linear-gradient(135deg, #F5A623, #EB8F00)", text: "#171008" },
-  { name: "Blue", bg: "linear-gradient(135deg, #3E7CB1, #1D4E79)", text: "#FFFFFF" },
-  { name: "Tiffany", bg: "linear-gradient(135deg, #9ADCD2, #4FB3A6)", text: "#123B36" },
-  { name: "White", bg: "linear-gradient(135deg, #FFFFFF, #EFEAE2)", text: "#171008" },
-];
-
-function CardsAndSteps() {
-  return (
-    <section className="overflow-hidden py-24" style={{ background: PAPER }}>
-      <div className="mx-auto max-w-7xl px-6">
-        <Fade className="mx-auto max-w-3xl text-center">
-          <h2 className="text-[40px] font-bold leading-[1.05] tracking-tight text-[#171008] sm:text-[52px]">
-            Pick a colour. It is the hardest decision here.
-          </h2>
-          <p className="mt-4 text-[18px] leading-relaxed text-[#171008]/60">
-            Everything else takes minutes: open your account, verify who you are, and your virtual card works right
-            away while the physical one is on its way.
-          </p>
-        </Fade>
-
-        <Fade>
-          <div className="mt-14 flex flex-wrap items-end justify-center gap-5">
-            {CARD_COLOURS.map((c, i) => (
-              <div
-                key={c.name}
-                className="h-[190px] w-[300px] rounded-[24px] p-6 shadow-[0_30px_50px_-20px_rgba(23,16,8,0.35)] transition-transform duration-500 hover:-translate-y-2"
-                style={{ background: c.bg, color: c.text, transform: `rotate(${(i - 1.5) * 3}deg)` }}
-              >
-                <div className="flex items-start justify-between">
-                  <p className="text-[17px] font-bold tracking-tight">Renda</p>
-                  <p className="text-[12px] font-medium opacity-70">{c.name}</p>
-                </div>
-                <div className="mt-10 h-9 w-11 rounded-md bg-black/15" />
-                <p className="mt-5 text-[15px] tracking-[0.22em] opacity-80">•••• 4291</p>
-              </div>
-            ))}
-          </div>
-        </Fade>
-
-        <div className="mx-auto mt-20 grid max-w-5xl gap-10 text-center sm:grid-cols-3">
-          {[
-            {
-              n: "01",
-              title: "Open in minutes",
-              body: "Download the app, verify your ID, and you are in. No branch, no paperwork, no queue.",
-            },
-            {
-              n: "02",
-              title: "Bring your money together",
-              body: "CAD and USD in one place, Interac for Canada, your card for everywhere else.",
-            },
-            {
-              n: "03",
-              title: "Let Alfie watch the details",
-              body: "Bills, goals and spending, monitored quietly. You hear about what matters, when it matters.",
-            },
-          ].map((s) => (
-            <Fade key={s.n}>
-              <p className="text-[15px] font-bold tracking-[0.2em]" style={{ color: ORANGE }}>
-                {s.n}
-              </p>
-              <h3 className="mt-3 text-[21px] font-bold tracking-tight text-[#171008]">{s.title}</h3>
-              <p className="mx-auto mt-2 max-w-[280px] text-[16px] leading-relaxed text-[#171008]/60">{s.body}</p>
-            </Fade>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* --------------------------- life + plans --------------------------- */
 
 function LifeAndPlans() {
@@ -558,7 +484,6 @@ export function ConceptHome() {
       <ConceptNav />
       <Hero />
       <AlfieSection />
-      <CardsAndSteps />
       <LifeAndPlans />
       <Closing />
       <SampleBar bottom />

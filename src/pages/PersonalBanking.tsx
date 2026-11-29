@@ -25,7 +25,7 @@ import lifestyleCafe from "@/assets/lifestyle-cafe-laptop.jpg";
 import lifestyleGathering from "@/assets/lifestyle-casual-gathering.jpg";
 import lifestyleStudying from "@/assets/lifestyle-studying.jpg";
 import cardInHand from "@/assets/card-in-hand.png.asset.json";
-import { RotatingCards } from "@/components/landing/CardShowcase";
+import { CardFace, cardVariants } from "@/components/landing/CardShowcase";
 
 
 const SF_FONT =
@@ -263,11 +263,26 @@ export default function PersonalBanking() {
                 className="text-3xl md:text-4xl font-semibold text-white/90 leading-tight tracking-tight"
                 style={{ fontFamily: SF_FONT }}
               >
-                A card that learns. Payments that just work.
+                Pick a colour. It is the hardest decision here.
               </h2>
+              <p className="mt-6 text-base md:text-lg text-white/80 font-medium leading-relaxed">
+                Everything else takes minutes: open your account, verify who you are, and your virtual
+                card works right away while the physical one is on its way.
+              </p>
             </div>
 
-            <RotatingCards />
+            {/* Card colour fan, moved from the Sample page, using the main site's card designs */}
+            <div className="mt-14 flex flex-wrap items-end justify-center gap-5">
+              {cardVariants.map((v, i) => (
+                <div
+                  key={v.name}
+                  className="w-[280px] sm:w-[300px] transition-transform duration-500 hover:-translate-y-2"
+                  style={{ transform: `rotate(${(i - 1.5) * 3}deg)` }}
+                >
+                  <CardFace variant={v} className="w-full" />
+                </div>
+              ))}
+            </div>
 
             {/* Component A — Smart Card */}
             <div className="mt-20 grid lg:grid-cols-2 gap-20 items-center">

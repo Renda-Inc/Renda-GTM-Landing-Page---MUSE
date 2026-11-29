@@ -10,7 +10,7 @@ type CardVariant = {
   chip: string;
 };
 
-const cardVariants: CardVariant[] = [
+export const cardVariants: CardVariant[] = [
   {
     name: "Renda Blue",
     bg: "linear-gradient(140deg, #1B3A6B 0%, #2E5FA3 55%, #17325C 100%)",
@@ -37,7 +37,7 @@ const cardVariants: CardVariant[] = [
   },
 ];
 
-function CardFace({ variant, className = "" }: { variant: CardVariant; className?: string }) {
+export function CardFace({ variant, className = "" }: { variant: CardVariant; className?: string }) {
   return (
     <div
       className={`rounded-xl overflow-hidden shadow-[0_50px_90px_-30px_rgba(0,0,0,0.75)] ${className}`}

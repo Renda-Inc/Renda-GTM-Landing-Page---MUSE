@@ -32,32 +32,42 @@ export default function WorkingPrinciples() {
           </p>
         </Fade>
 
-        {/* Principles as liquid glass cards over the team photo */}
-        <Fade className="relative mt-12 overflow-hidden rounded-[36px]">
+        <Fade className="mt-12 overflow-hidden rounded-3xl">
           <img
             src={workspaceImg}
             alt="Team collaborating in a bright workspace"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="h-[320px] w-full object-cover md:h-[500px]"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-black/0" />
-          <div className="relative flex min-h-[620px] flex-col justify-end p-5 md:p-8 lg:min-h-[680px]">
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-              {principles.map((p, index) => (
-                <div
-                  key={p.title}
-                  className={`rounded-[24px] bg-white/55 p-6 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)] ring-1 ring-white/60 backdrop-blur-xl transition-colors duration-300 hover:bg-white/65 ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}
-                >
-                  <span className="text-[13px] font-semibold tracking-[0.18em] text-brand-orange">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-3 text-lg font-semibold tracking-tight text-[#111111]">{p.title}</h3>
-                  <p className="mt-2 text-[15px] font-medium leading-relaxed text-black/70">{p.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
         </Fade>
+
+        {/* Principles as liquid glass cards, outside the photo, on a soft tinted
+            backdrop so the frosted glass has something to read against. */}
+        <div
+          className="mt-6 rounded-[36px] p-5 md:p-8"
+          style={{
+            background:
+              "radial-gradient(55% 60% at 8% 0%, rgba(253,235,211,0.9) 0%, rgba(253,235,211,0) 60%)," +
+              "radial-gradient(50% 60% at 95% 15%, rgba(241,234,251,0.85) 0%, rgba(241,234,251,0) 60%)," +
+              "radial-gradient(55% 60% at 12% 100%, rgba(224,237,251,0.8) 0%, rgba(224,237,251,0) 60%)," +
+              "linear-gradient(160deg, #F7F4EC 0%, #EFEBE1 100%)",
+          }}
+        >
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+            {principles.map((p, index) => (
+              <div
+                key={p.title}
+                className={`rounded-[24px] bg-white/55 p-6 shadow-[0_24px_50px_-24px_rgba(23,16,8,0.35)] ring-1 ring-white/60 backdrop-blur-xl transition-colors duration-300 hover:bg-white/70 ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}
+              >
+                <span className="text-[13px] font-semibold tracking-[0.18em] text-brand-orange">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-lg font-semibold tracking-tight text-[#111111]">{p.title}</h3>
+                <p className="mt-2 text-[15px] font-medium leading-relaxed text-black/70">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

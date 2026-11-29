@@ -22,9 +22,14 @@ const faqs = [
       "Renda is built AI-first, not interface-first. While most banks focus on dashboards, features, and growing user counts, we're focused on building technology that helps people understand and plan their financial lives. Our AI financial model is designed to simplify money management and lay the foundation for a new era of banking.",
   },
   {
-    question: "What is Alfie?",
+    question: "What does Alfie actually do?",
     answer:
-      "Alfie is Renda's proprietary financial AI, and your AI financial partner. It helps you understand your money, answer financial questions, automate decisions, and plan for the future, all through simple conversation. Think of it as a financial operating system for your life.",
+      "Alfie watches your income, bills and goals, explains your spending in plain language, and suggests the next right move, then carries it out only with your approval.",
+  },
+  {
+    question: "Is there a business version?",
+    answer:
+      "Yes. Renda Business brings the same accounts and intelligence to companies, with expense tracking and tax readiness built in.",
   },
   {
     question: "When will Renda launch? Who can join?",

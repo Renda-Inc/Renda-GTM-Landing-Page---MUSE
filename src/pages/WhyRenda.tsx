@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { useFadeIn } from "@/hooks/use-fade-in";
-import { ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import heroLifestyle from "@/assets/hero-lifestyle.jpg";
 import aboutBelief from "@/assets/about-belief.jpg";
 import aboutAlfie from "@/assets/about-alfie.jpg";
@@ -131,28 +131,25 @@ function SignalAccordion() {
               <img
                 src={c.image}
                 alt={c.title}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${isActive ? "opacity-100" : "opacity-0"}`}
+                className="absolute inset-0 w-full h-full object-cover"
                 loading="lazy"
               />
-              <div className={`absolute inset-0 bg-[#111111] transition-opacity duration-700 ${isActive ? "opacity-0" : "opacity-100"}`} />
-              <div className={`absolute inset-0 bg-gradient-to-br from-black/45 via-black/15 to-transparent transition-opacity duration-700 ${isActive ? "opacity-100" : "opacity-0"}`} />
+              <div className={`absolute inset-0 bg-black transition-opacity duration-700 ${isActive ? "opacity-0" : "opacity-25"}`} />
 
-              <div className={`relative h-full flex flex-col justify-start p-8 lg:p-12 text-left transition-opacity duration-500 ${isActive ? "opacity-100 delay-200" : "opacity-0 pointer-events-none"}`}>
-                <h3 className="text-white text-3xl md:text-4xl lg:text-5xl font-medium leading-[1.15] tracking-tight max-w-md" style={{ fontFamily: SF_FONT }}>
+              {/* Active: text on a liquid glass layer at the bottom of the photo */}
+              <div className={`absolute inset-x-4 bottom-4 lg:inset-x-6 lg:bottom-6 rounded-[24px] bg-white/55 backdrop-blur-xl ring-1 ring-white/60 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)] p-6 lg:p-7 text-left transition-all duration-500 ${isActive ? "opacity-100 translate-y-0 delay-200" : "opacity-0 translate-y-4 pointer-events-none"}`}>
+                <h3 className="text-[#111111] text-[22px] md:text-[26px] font-semibold leading-tight tracking-tight" style={{ fontFamily: SF_FONT }}>
                   {c.title}
                 </h3>
-                <p className="mt-6 text-white/85 text-base md:text-lg font-medium leading-relaxed max-w-md">
+                <p className="mt-2 text-black/70 text-[15px] md:text-base font-medium leading-relaxed">
                   {c.desc}
                 </p>
-                <div className="mt-6 h-[3px] w-16 rounded-full" style={{ backgroundColor: "#EB8F00" }} />
               </div>
 
-              <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${isActive ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
-                <span
-                  className="text-white text-sm md:text-base font-medium tracking-wide whitespace-nowrap"
-                  style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-                >
-                  {c.title}
+              {/* Collapsed: circular glass arrow */}
+              <div className={`absolute bottom-5 left-1/2 -translate-x-1/2 transition-opacity duration-500 ${isActive ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
+                <span className="flex w-11 h-11 items-center justify-center rounded-full bg-white/30 backdrop-blur-md ring-1 ring-white/50 text-white shadow-[0_10px_25px_-8px_rgba(0,0,0,0.5)]">
+                  <ArrowUpRight size={18} />
                 </span>
               </div>
             </button>

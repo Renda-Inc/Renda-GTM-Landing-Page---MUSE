@@ -32,33 +32,32 @@ export default function WorkingPrinciples() {
           </p>
         </Fade>
 
-        <Fade className="mt-12 overflow-hidden rounded-3xl">
+        {/* Principles as liquid glass cards over the team photo */}
+        <Fade className="relative mt-12 overflow-hidden rounded-[36px]">
           <img
             src={workspaceImg}
             alt="Team collaborating in a bright workspace"
-            className="h-[320px] w-full object-cover md:h-[500px]"
+            className="absolute inset-0 h-full w-full object-cover"
             loading="lazy"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-black/0" />
+          <div className="relative flex min-h-[620px] flex-col justify-end p-5 md:p-8 lg:min-h-[680px]">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+              {principles.map((p, index) => (
+                <div
+                  key={p.title}
+                  className={`rounded-[24px] bg-white/55 p-6 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)] ring-1 ring-white/60 backdrop-blur-xl transition-colors duration-300 hover:bg-white/65 ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}
+                >
+                  <span className="text-[13px] font-semibold tracking-[0.18em] text-brand-orange">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 text-lg font-semibold tracking-tight text-[#111111]">{p.title}</h3>
+                  <p className="mt-2 text-[15px] font-medium leading-relaxed text-black/70">{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </Fade>
-
-        {/* Principles index: numbered editorial rows, the pattern peer fintechs
-            (Linear, Stripe, Mercury) use for how-we-work principles. */}
-        <div className="mt-14 border-t border-border">
-          {principles.map((p, index) => (
-            <Fade
-              key={p.title}
-              className="group grid items-baseline gap-2 border-b border-border py-8 transition-colors duration-300 hover:bg-black/[0.02] md:grid-cols-[72px_1fr_1.25fr] md:gap-6 md:px-4"
-            >
-              <span className="text-sm font-semibold tracking-[0.18em] text-brand-orange">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="text-xl font-semibold tracking-tight text-foreground md:text-2xl">{p.title}</h3>
-              <p className="max-w-xl text-[15px] font-medium leading-relaxed text-foreground md:text-base">
-                {p.desc}
-              </p>
-            </Fade>
-          ))}
-        </div>
       </div>
     </section>
   );

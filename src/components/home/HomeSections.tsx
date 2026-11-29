@@ -465,7 +465,7 @@ export function HomeCTA() {
   return (
     <section className="py-16 lg:py-24">
       <Fade className="max-w-4xl mx-auto px-6 text-center">
-        <H2>Ready for banking that actually thinks?</H2>
+        <H2>A bank that advises you, not one that waits to be asked.</H2>
         <Body>
           Join thousands of early adopters getting priority card delivery and exclusive launch
           perks.

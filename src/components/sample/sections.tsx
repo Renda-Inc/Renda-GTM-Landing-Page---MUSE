@@ -235,124 +235,6 @@ function Hero() {
   );
 }
 
-/* ------------------------------ bento ------------------------------ */
-
-function Bento() {
-  const tile = "group overflow-hidden rounded-[32px] bg-white p-8 shadow-[0_1px_0_rgba(23,16,8,0.05)]";
-  return (
-    <section className="bg-white py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <Fade className="max-w-3xl">
-          <p className="text-[13px] font-bold uppercase tracking-[0.18em]" style={{ color: ORANGE }}>
-            Everything in one place
-          </p>
-          <h2 className="mt-4 text-[40px] font-bold leading-[1.05] tracking-tight text-[#171008] sm:text-[52px]">
-            One app for the whole of your money.
-          </h2>
-          <p className="mt-4 text-[18px] leading-relaxed text-[#171008]/60">
-            No five apps, no spreadsheets, no guessing at the end of the month. Renda brings accounts, cards, savings
-            and business into a single, calm view.
-          </p>
-        </Fade>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          <Fade className={`${tile} md:col-span-2 !p-0`}>
-            <div className="grid sm:grid-cols-2">
-              <div className="p-8">
-                <Wallet size={26} style={{ color: ORANGE }} />
-                <h3 className="mt-4 text-[24px] font-bold tracking-tight text-[#171008]">SmartSpend</h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-[#171008]/60">
-                  Spending that explains itself. Every transaction categorised, every pattern surfaced, in plain
-                  language you can act on.
-                </p>
-                <p className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#171008]">
-                  Explore personal banking <ArrowRight size={16} />
-                </p>
-              </div>
-              <img src={financeUi} alt="Renda app spending view" className="h-full min-h-[240px] w-full object-cover" />
-            </div>
-          </Fade>
-
-          <Fade className={tile}>
-            <PiggyBank size={26} style={{ color: ORANGE }} />
-            <h3 className="mt-4 text-[24px] font-bold tracking-tight text-[#171008]">SenseSave</h3>
-            <p className="mt-2 text-[16px] leading-relaxed text-[#171008]/60">
-              Goals that fund themselves, with round-ups and smart moves Alfie suggests before payday, not after.
-            </p>
-            <div className="mt-6 space-y-4">
-              {[
-                { label: "Emergency fund", pct: 82 },
-                { label: "Japan trip", pct: 68 },
-                { label: "New laptop", pct: 34 },
-              ].map((g) => (
-                <div key={g.label}>
-                  <div className="flex justify-between text-[13px] font-medium text-[#171008]/70">
-                    <span>{g.label}</span>
-                    <span>{g.pct}%</span>
-                  </div>
-                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#171008]/[0.07]">
-                    <div className="h-full rounded-full" style={{ width: `${g.pct}%`, background: ORANGE }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Fade>
-
-          <Fade className={`${tile} !bg-[#171008] text-white`}>
-            <CreditCard size={26} style={{ color: ORANGE }} />
-            <h3 className="mt-4 text-[24px] font-bold tracking-tight">The Renda Card</h3>
-            <p className="mt-2 text-[16px] leading-relaxed text-white/60">
-              Tap, pay, done. Real-time alerts, instant freezes, and colours you actually want in your wallet.
-            </p>
-            <img src={cardFront} alt="Renda card" className="mt-6 w-full rotate-[-4deg] rounded-2xl shadow-2xl transition-transform duration-500 group-hover:rotate-0" />
-          </Fade>
-
-          <Fade className={tile}>
-            <Repeat size={26} style={{ color: ORANGE }} />
-            <h3 className="mt-4 text-[24px] font-bold tracking-tight text-[#171008]">RenPay and Interac</h3>
-            <p className="mt-2 text-[16px] leading-relaxed text-[#171008]/60">
-              Send money to anyone in seconds. Interac e-Transfer built in from day one, because this is Canada.
-            </p>
-            <img src={tapPay} alt="Paying with Renda" className="mt-6 h-40 w-full rounded-3xl object-cover" />
-          </Fade>
-
-          <Fade className={tile}>
-            <Landmark size={26} style={{ color: ORANGE }} />
-            <h3 className="mt-4 text-[24px] font-bold tracking-tight text-[#171008]">Renda Business</h3>
-            <p className="mt-2 text-[16px] leading-relaxed text-[#171008]/60">
-              Accounts, expense tracking and tax readiness for people who run things, with the same Alfie inside.
-            </p>
-            <img src={businessDashboard} alt="Renda Business dashboard" className="mt-6 h-40 w-full rounded-3xl object-cover" />
-          </Fade>
-        </div>
-
-        <Fade>
-          <div className="mt-5 grid gap-5 sm:grid-cols-3">
-            {[
-              { icon: TrendingUp, label: "Investing", note: "Coming soon" },
-              { icon: LineChart, label: "Credit", note: "Coming soon" },
-              { icon: Globe2, label: "International payments", note: "Coming soon" },
-            ].map((c) => (
-              <div
-                key={c.label}
-                className="flex items-center gap-4 rounded-[28px] border border-dashed border-[#171008]/15 bg-[#FAF7F1] px-6 py-5"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#171008]/60 shadow-sm">
-                  <c.icon size={19} />
-                </span>
-                <div>
-                  <p className="text-[16px] font-semibold text-[#171008]">{c.label}</p>
-                  <p className="text-[13px] text-[#171008]/50">{c.note}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Fade>
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------ Alfie ------------------------------ */
 
 function AlfieSection() {
@@ -675,7 +557,6 @@ export function ConceptHome() {
       <SampleBar />
       <ConceptNav />
       <Hero />
-      <Bento />
       <AlfieSection />
       <CardsAndSteps />
       <LifeAndPlans />

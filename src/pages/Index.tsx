@@ -7,6 +7,7 @@ import ProductShowcase from "@/components/home/ProductShowcase";
 import BlogShowcase from "@/components/home/BlogShowcase";
 import {
   Divider,
+  EverythingInOnePlace,
   SmartAccounts,
   ThinkAhead,
   MeetAlfie,
@@ -28,6 +29,7 @@ const Index = () => {
       <Navbar />
       <HeroSection />
       <FutureOfBanking />
+      <EverythingInOnePlace />
       <SmartAccounts />
       <ProductShowcase />
       <ThinkAhead />

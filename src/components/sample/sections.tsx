@@ -41,8 +41,9 @@ const INK = "#171008";
    v1 Finix-style cool grey gradient (efd7255): read as just grey.
    v2 warm paper with pastel glows (6c9bab2): user ranked 7.8.
    v3: warm greige gradient (b7e2310), the Finix idea in Renda's warm register.
-   v4 (current): pale apricot wash, pulled from the brand orange. */
-const CANVAS = "linear-gradient(180deg, #FDF4E7 0%, #FBEEDB 55%, #F7E5CB 100%)";
+   v4: pale apricot wash (59c890a), pulled from the brand orange.
+   v5 (current): lavender mist, pulled from the site's lavender card tint. */
+const CANVAS = "linear-gradient(180deg, #F8F5FC 0%, #F0EAF9 55%, #E6DCF6 100%)";
 const ORANGE = "#EB8F00";
 
 function Fade({ children, className = "" }: { children: ReactNode; className?: string }) {

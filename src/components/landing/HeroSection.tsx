@@ -33,7 +33,7 @@ export default function HeroSection() {
           </h1>
 
           <p className="mt-6 text-base md:text-lg text-white/80 max-w-lg leading-relaxed">
-            Powered by Alfie, the intelligent financial operating system, that helps you understand, plan, and move your money with confidence.
+            Accounts, cards and payments with Alfie inside: an intelligent layer that understands your money, plans with you, and quietly handles the details.
           </p>
 
 

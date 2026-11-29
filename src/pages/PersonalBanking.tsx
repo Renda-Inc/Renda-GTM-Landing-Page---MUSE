@@ -26,6 +26,7 @@ import lifestyleStudying from "@/assets/lifestyle-studying.jpg";
 import cardInHand from "@/assets/card-in-hand.png.asset.json";
 import interacEtransfer from "@/assets/interac-etransfer.jpg";
 import { CardFace, cardVariants } from "@/components/landing/CardShowcase";
+import { SmartAccounts as HomeSmartAccounts } from "@/components/home/HomeSections";
 
 
 const SF_FONT =
@@ -249,6 +250,9 @@ export default function PersonalBanking() {
         </Fade>
       </section>
 
+      {/* Home page Smart Accounts section, moved here 2026-11-29 so the two can be compared */}
+      <HomeSmartAccounts />
+
       <Divider />
 
       {/* ════════════ CARDS & PAYMENTS (dark) ════════════ */}
@@ -288,7 +292,7 @@ export default function PersonalBanking() {
             <div className="mt-20 grid lg:grid-cols-2 gap-20 items-center">
               <div>
                 <h3
-                  className="text-2xl md:text-3xl font-semibold text-white/90 leading-tight tracking-tight"
+                  className="text-3xl md:text-4xl font-semibold text-white/90 leading-tight tracking-tight"
                   style={{ fontFamily: SF_FONT }}
                 >
                   Your financial operating system, in your wallet.
@@ -326,7 +330,7 @@ export default function PersonalBanking() {
               </div>
               <div className="order-1 lg:order-2">
                 <h3
-                  className="text-2xl md:text-3xl font-semibold text-white/90 leading-tight tracking-tight"
+                  className="text-3xl md:text-4xl font-semibold text-white/90 leading-tight tracking-tight"
                   style={{ fontFamily: SF_FONT }}
                 >
                   Tap. Pay. Understand.

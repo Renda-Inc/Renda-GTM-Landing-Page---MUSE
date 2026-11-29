@@ -61,7 +61,7 @@ export default function AutomationCarousel() {
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/20 to-foreground/30" />
               <div className="relative h-full flex flex-col justify-end p-8 lg:p-10 text-left">
                 <div className="h-[3px] w-12 rounded-full bg-brand-orange mb-5" />
-                <h3 className="text-primary-foreground text-2xl md:text-3xl font-medium leading-snug">{automation.title}</h3>
+                <h3 className="text-primary-foreground text-3xl md:text-4xl font-medium leading-snug">{automation.title}</h3>
                 <p className="mt-3 text-primary-foreground/75 text-sm md:text-base font-medium leading-relaxed max-w-md">{automation.desc}</p>
               </div>
             </div>

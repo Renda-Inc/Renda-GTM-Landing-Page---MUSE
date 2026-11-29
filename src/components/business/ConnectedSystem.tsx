@@ -160,7 +160,7 @@ export default function ConnectedSystem() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-br from-foreground/80 via-foreground/35 to-transparent" />
                     <div className="relative flex h-full flex-col items-start p-8 text-left lg:p-12">
-                      <h3 className="max-w-lg text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-white leading-[1.15]">
+                      <h3 className="max-w-lg text-3xl md:text-4xl font-medium tracking-tight text-white leading-[1.15]">
                         {s.title}
                       </h3>
                       <p className="mt-6 max-w-md text-base md:text-lg font-medium leading-relaxed text-white/85">

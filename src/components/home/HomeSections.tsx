@@ -10,7 +10,6 @@ import {
   PiggyBank,
   Repeat,
   Landmark,
-  LineChart,
   ArrowRight,
 } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
@@ -211,28 +210,6 @@ export function EverythingInOnePlace() {
           </Fade>
         </div>
 
-        <Fade>
-          <div className="mt-5 grid gap-5 sm:grid-cols-3">
-            {[
-              { icon: TrendingUp, label: "Investing", note: "Coming soon" },
-              { icon: LineChart, label: "Credit", note: "Coming soon" },
-              { icon: Globe2, label: "International payments", note: "Coming soon" },
-            ].map((c) => (
-              <div
-                key={c.label}
-                className="flex items-center gap-4 rounded-3xl border border-dashed border-black/15 bg-[#FAF7F1] px-6 py-5"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-black/60 shadow-sm">
-                  <c.icon size={19} />
-                </span>
-                <div>
-                  <p className="text-base font-semibold text-black/80">{c.label}</p>
-                  <p className="text-[13px] text-black/50">{c.note}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Fade>
       </div>
     </section>
   );

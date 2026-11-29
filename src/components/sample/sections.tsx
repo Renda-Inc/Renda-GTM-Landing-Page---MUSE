@@ -37,15 +37,11 @@ import cardFront from "@/assets/card-front.png";
 /* ------------------------------------------------------------------ */
 
 const INK = "#171008";
-/* Experiment (2026-11-28): warm paper canvas with soft pastel glows in the site's own
-   card tints (amber, lavender, blue) washing behind the content. The earlier Finix-style
-   cool grey gradient version is commit efd7255 if we want to return to it. */
-const CANVAS =
-  "radial-gradient(60% 38% at 12% 0%, rgba(253,235,211,0.9) 0%, rgba(253,235,211,0) 60%)," +
-  "radial-gradient(50% 32% at 92% 28%, rgba(241,234,251,0.85) 0%, rgba(241,234,251,0) 60%)," +
-  "radial-gradient(55% 36% at 8% 72%, rgba(224,237,251,0.75) 0%, rgba(224,237,251,0) 60%)," +
-  "radial-gradient(45% 30% at 95% 96%, rgba(223,247,245,0.7) 0%, rgba(223,247,245,0) 60%)," +
-  "linear-gradient(180deg, #FBF8F2 0%, #F6F1E8 100%)";
+/* Background experiments (2026-11-28), user-ranked:
+   v1 Finix-style cool grey gradient (efd7255): read as just grey.
+   v2 warm paper with pastel glows (6c9bab2): user ranked 7.8.
+   v3 (current): warm greige gradient, the Finix idea in Renda's warm register. */
+const CANVAS = "linear-gradient(180deg, #FAF6EF 0%, #F3EDE1 55%, #EEE5D6 100%)";
 const ORANGE = "#EB8F00";
 
 function Fade({ children, className = "" }: { children: ReactNode; className?: string }) {

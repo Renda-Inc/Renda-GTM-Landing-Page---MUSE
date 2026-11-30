@@ -19,7 +19,7 @@ import heroLifestyle from "@/assets/hero-lifestyle.jpg";
 import lifestyleCafe from "@/assets/lifestyle-cafe-laptop.jpg";
 import lifestyleGathering from "@/assets/lifestyle-casual-gathering.jpg";
 import lifestyleStudying from "@/assets/lifestyle-studying.jpg";
-import cardInHand from "@/assets/card-in-hand.png.asset.json";
+import cardInHand from "@/assets/card-in-hand.jpg";
 import interacEtransfer from "@/assets/interac-etransfer.jpg";
 import { CardFace, cardVariants } from "@/components/landing/CardShowcase";
 
@@ -298,7 +298,7 @@ export default function PersonalBanking() {
 
               <div className="rounded-3xl overflow-hidden">
                 <img
-                  src={cardInHand.url}
+                  src={cardInHand}
                   alt="Hand holding a Renda Smart Card"
                   className="w-full h-[480px] lg:h-[720px] object-cover"
                   loading="lazy"

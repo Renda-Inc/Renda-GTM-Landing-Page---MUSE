@@ -5,6 +5,12 @@ import rendaLogoWhite from "@/assets/renda-logo-white.png";
 const SF_PRO =
   '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", system-ui, "Helvetica Neue", Arial, sans-serif';
 
+/* Trial 2026-11-30: Perkins&Will header/footer font. Their site uses a proprietary
+   "PWC" family; Manrope is the closest free match. Header + footer only. */
+const PW_FONT =
+  '"Manrope", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';
+
+
 const footerColumns = [
   {
     heading: "Personal Banking",
@@ -76,7 +82,7 @@ export default function Footer() {
     <footer
       id="company"
       className="bg-foreground text-background py-16 lg:py-20"
-      style={{ fontFamily: SF_PRO }}
+      style={{ fontFamily: PW_FONT }}
     >
       <div className="w-full mx-auto px-8 lg:px-16 xl:px-24 2xl:px-32">
         <div className="flex flex-col lg:flex-row gap-14 lg:gap-20 xl:gap-24 justify-center">

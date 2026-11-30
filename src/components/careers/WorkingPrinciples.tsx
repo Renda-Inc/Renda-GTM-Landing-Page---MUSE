@@ -10,9 +10,8 @@ function Fade({ children, className = "" }: { children: React.ReactNode; classNa
   );
 }
 
-/* Principle cards moved over from the Sample 2 concept page (its "How we
-   work" section), in the flat pastel treatment used on the How It Works
-   cards (the RenPay card standard tints, in order). */
+/* The five working principles, as flat pastel cards in the treatment used
+   on the How It Works cards (the RenPay card standard tints, in order). */
 const TINTS = ["#FDEBD3", "#F1EAFB", "#E0EDFB", "#DFF7F5", "#FDEBD3"];
 const principles = [
   { title: "High autonomy", desc: "You own your work end to end. We hire adults, set clear outcomes, and stay out of the way while you deliver them." },
@@ -37,8 +36,8 @@ export default function WorkingPrinciples() {
         </Fade>
 
         {/* Principles as flat coloured cards, the How It Works treatment,
-            directly on the section background. The sixth card is the black
-            call to action from Sample 2, linking to the roles below. */}
+            directly on the section background. The sixth card is a black
+            call to action linking to the roles below. */}
         <Fade className="mt-12">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
             {principles.map((p, index) => (

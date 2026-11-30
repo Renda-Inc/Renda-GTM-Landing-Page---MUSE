@@ -12,8 +12,7 @@ function Fade({ children, className = "" }: { children: React.ReactNode; classNa
   );
 }
 
-/* The "Do not see your role?" closing band from the Sample 2 concept page,
-   in the live site's design. Sits below the Careers CTA. */
+/* The "Do not see your role?" closing band. Sits below the Careers CTA. */
 export default function NoRoleCTA() {
   return (
     <section className="px-6 pb-24">

@@ -1,5 +1,5 @@
+import { ArrowRight } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
-import workspaceImg from "@/assets/careers/team-1.jpg";
 
 function Fade({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const { ref, isVisible } = useFadeIn();
@@ -10,12 +10,14 @@ function Fade({ children, className = "" }: { children: React.ReactNode; classNa
   );
 }
 
+/* Principle cards moved over from the Sample 2 concept page (its "How we
+   work" section), restyled in the live site's liquid glass design. */
 const principles = [
-  { title: "High autonomy", desc: "We hire people we trust, then give them the space to do their best work. No micromanagement, no busywork." },
-  { title: "Written thinking", desc: "We write before we meet. Clear writing forces clear thinking, and it scales better than meetings." },
-  { title: "Bias toward building", desc: "Ideas are cheap. We value people who prototype, ship, and iterate over those who only theorize." },
-  { title: "Direct communication", desc: "We say what we mean, respectfully and without ambiguity. Clarity is a form of care." },
-  { title: "Long-term focus", desc: "We optimize for years, not quarters. Every decision is weighed against what we're building for the long run." },
+  { title: "High autonomy", desc: "You own your work end to end. We hire adults, set clear outcomes, and stay out of the way while you deliver them." },
+  { title: "Written thinking", desc: "Decisions are written down, not lost in meetings. If it matters, there is a document, and everyone can read it." },
+  { title: "Bias toward building", desc: "We ship, learn, and improve in the open. A working version today beats a perfect plan next quarter." },
+  { title: "Direct communication", desc: "Honest, early, and kind. Problems are raised while they are still small, and credit is given where it is earned." },
+  { title: "Long-term focus", desc: "We are building a financial institution meant to endure. That patience shapes every roadmap and every hire." },
 ];
 
 export default function WorkingPrinciples() {
@@ -28,46 +30,48 @@ export default function WorkingPrinciples() {
             Great people. Clear thinking. Real impact.
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-base font-medium leading-relaxed text-foreground md:text-lg">
-            We're building the future of finance with a team that cares deeply and moves with purpose.
+            Five principles run every team at Renda. They are not posters on a wall; they are how decisions get made when nobody is watching.
           </p>
         </Fade>
 
-        <Fade className="mt-12 overflow-hidden rounded-3xl">
-          <img
-            src={workspaceImg}
-            alt="Team collaborating in a bright workspace"
-            className="h-[320px] w-full object-cover md:h-[500px]"
-            loading="lazy"
-          />
-        </Fade>
-
-        {/* Principles as liquid glass cards, outside the photo, on a soft tinted
-            backdrop so the frosted glass has something to read against. */}
-        <div
-          className="mt-6 rounded-[36px] p-5 md:p-8"
-          style={{
-            background:
-              "radial-gradient(55% 60% at 8% 0%, rgba(253,235,211,0.9) 0%, rgba(253,235,211,0) 60%)," +
-              "radial-gradient(50% 60% at 95% 15%, rgba(241,234,251,0.85) 0%, rgba(241,234,251,0) 60%)," +
-              "radial-gradient(55% 60% at 12% 100%, rgba(224,237,251,0.8) 0%, rgba(224,237,251,0) 60%)," +
-              "linear-gradient(160deg, #F7F4EC 0%, #EFEBE1 100%)",
-          }}
-        >
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-            {principles.map((p, index) => (
-              <div
-                key={p.title}
-                className={`rounded-[24px] bg-white/55 p-6 shadow-[0_24px_50px_-24px_rgba(23,16,8,0.35)] ring-1 ring-white/60 backdrop-blur-xl transition-colors duration-300 hover:bg-white/70 ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}
-              >
-                <span className="text-[13px] font-semibold tracking-[0.18em] text-brand-orange">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 text-lg font-semibold tracking-tight text-[#111111]">{p.title}</h3>
-                <p className="mt-2 text-[15px] font-medium leading-relaxed text-black/70">{p.desc}</p>
+        {/* Principles as liquid glass cards on a soft tinted backdrop so the
+            frosted glass has something to read against. The sixth card is the
+            black call to action from Sample 2, linking to the roles below. */}
+        <Fade className="mt-12">
+          <div
+            className="rounded-[36px] p-5 md:p-8"
+            style={{
+              background:
+                "radial-gradient(55% 60% at 8% 0%, rgba(253,235,211,0.9) 0%, rgba(253,235,211,0) 60%)," +
+                "radial-gradient(50% 60% at 95% 15%, rgba(241,234,251,0.85) 0%, rgba(241,234,251,0) 60%)," +
+                "radial-gradient(55% 60% at 12% 100%, rgba(224,237,251,0.8) 0%, rgba(224,237,251,0) 60%)," +
+                "linear-gradient(160deg, #F7F4EC 0%, #EFEBE1 100%)",
+            }}
+          >
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+              {principles.map((p, index) => (
+                <div
+                  key={p.title}
+                  className="rounded-[24px] bg-white/55 p-6 shadow-[0_24px_50px_-24px_rgba(23,16,8,0.35)] ring-1 ring-white/60 backdrop-blur-xl transition-colors duration-300 hover:bg-white/70 lg:col-span-2"
+                >
+                  <span className="text-[13px] font-semibold tracking-[0.18em] text-brand-orange">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 text-lg font-semibold tracking-tight text-[#111111]">{p.title}</h3>
+                  <p className="mt-2 text-[15px] font-medium leading-relaxed text-black/70">{p.desc}</p>
+                </div>
+              ))}
+              <div className="flex flex-col justify-between rounded-[24px] bg-black p-6 text-white lg:col-span-2">
+                <h3 className="text-lg font-semibold leading-snug tracking-tight">
+                  Sound like your kind of place?
+                </h3>
+                <a href="#roles" className="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-white">
+                  Browse open roles <ArrowRight size={16} />
+                </a>
               </div>
-            ))}
+            </div>
           </div>
-        </div>
+        </Fade>
       </div>
     </section>
   );

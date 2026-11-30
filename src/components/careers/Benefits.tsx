@@ -51,7 +51,7 @@ export default function Benefits() {
         <Fade>
           <p className="text-[15px] font-semibold tracking-[0.08em] text-brand-orange mb-4">Benefits</p>
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-black/80 hover:text-black transition-colors duration-300 leading-tight mb-10">
-            Built for people who do their best work.
+            Taken care of, properly.
           </h2>
         </Fade>
 

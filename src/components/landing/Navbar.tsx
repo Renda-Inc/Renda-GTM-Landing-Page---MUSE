@@ -11,10 +11,6 @@ import featuredCompany from "@/assets/about-overhead.jpg";
 const SF_PRO =
   '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", system-ui, "Helvetica Neue", Arial, sans-serif';
 
-/* Trial 2026-11-30: Perkins&Will header/footer font. Their site uses a proprietary
-   "PWC" family; Manrope is the closest free match. Header + footer only. */
-const PW_FONT =
-  '"Manrope", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';
 
 
 type FeaturedItem = {
@@ -155,7 +151,7 @@ export default function Navbar({ variant = "default" }: { variant?: "default" | 
         }`}
       />
       <nav
-        style={{ fontFamily: PW_FONT }}
+        style={{ fontFamily: SF_PRO }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled || activeDropdown || variant === "solid"
             ? "bg-background/95 backdrop-blur-xl border-b border-border shadow-sm"
@@ -217,7 +213,7 @@ export default function Navbar({ variant = "default" }: { variant?: "default" | 
                       className={`pointer-events-auto bg-background rounded-2xl shadow-[0_20px_40px_-20px_rgba(0,0,0,0.25)] animate-fade-in ${
                         isSingleColumn ? "max-w-xl" : ""
                       }`}
-                      style={{ fontFamily: PW_FONT }}
+                      style={{ fontFamily: SF_PRO }}
                     >
                       <div className="px-8 py-8">
                         <div
@@ -317,7 +313,7 @@ export default function Navbar({ variant = "default" }: { variant?: "default" | 
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-background/95 backdrop-blur-xl border-t border-border" style={{ fontFamily: PW_FONT }}>
+        <div className="lg:hidden bg-background/95 backdrop-blur-xl border-t border-border" style={{ fontFamily: SF_PRO }}>
           <div className="px-6 py-4 space-y-1">
             {navDropdowns.map((dropdown) => (
               <div key={dropdown.label}>

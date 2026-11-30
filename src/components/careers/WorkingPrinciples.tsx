@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Compass, Hammer, Hourglass, MessageSquare, PenLine } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
 
 function Fade({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -14,11 +14,11 @@ function Fade({ children, className = "" }: { children: React.ReactNode; classNa
    on the How It Works cards (the RenPay card standard tints, in order). */
 const TINTS = ["#FDEBD3", "#F1EAFB", "#E0EDFB", "#DFF7F5", "#FDEBD3"];
 const principles = [
-  { title: "High autonomy", desc: "You own your work end to end. We hire adults, set clear outcomes, and stay out of the way while you deliver them." },
-  { title: "Written thinking", desc: "Decisions are written down, not lost in meetings. If it matters, there is a document, and everyone can read it." },
-  { title: "Bias toward building", desc: "We ship, learn, and improve in the open. A working version today beats a perfect plan next quarter." },
-  { title: "Direct communication", desc: "Honest, early, and kind. Problems are raised while they are still small, and credit is given where it is earned." },
-  { title: "Long-term focus", desc: "We are building a financial institution meant to endure. That patience shapes every roadmap and every hire." },
+  { icon: Compass, title: "High autonomy", desc: "You own your work end to end. We hire adults, set clear outcomes, and stay out of the way while you deliver them." },
+  { icon: PenLine, title: "Written thinking", desc: "Decisions are written down, not lost in meetings. If it matters, there is a document, and everyone can read it." },
+  { icon: Hammer, title: "Bias toward building", desc: "We ship, learn, and improve in the open. A working version today beats a perfect plan next quarter." },
+  { icon: MessageSquare, title: "Direct communication", desc: "Honest, early, and kind. Problems are raised while they are still small, and credit is given where it is earned." },
+  { icon: Hourglass, title: "Long-term focus", desc: "We are building a financial institution meant to endure. That patience shapes every roadmap and every hire." },
 ];
 
 export default function WorkingPrinciples() {
@@ -35,30 +35,36 @@ export default function WorkingPrinciples() {
           </p>
         </Fade>
 
-        {/* Principles as flat coloured cards, the How It Works treatment,
-            directly on the section background. The sixth card is a black
-            call to action linking to the roles below. */}
-        <Fade className="mt-12">
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+        {/* Principles as flat coloured cards at exactly the How It Works
+            size and layout: same grid, padding, radius, icon chip, number,
+            title and body sizes. The sixth card is a black call to action
+            linking to the roles below. */}
+        <Fade className="mt-16">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {principles.map((p, index) => (
               <div
                 key={p.title}
-                className="rounded-[24px] p-6 lg:col-span-2"
+                className="min-h-[260px] rounded-[1.75rem] p-9 transition-transform duration-500 hover:scale-[1.02]"
                 style={{ backgroundColor: TINTS[index] }}
               >
-                <span className="text-[13px] font-semibold tracking-[0.18em] text-brand-orange">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 text-lg font-semibold tracking-tight text-[#111111]">{p.title}</h3>
-                <p className="mt-2 text-[15px] font-medium leading-relaxed text-black/70">{p.desc}</p>
+                <div className="mb-6 flex items-center justify-between">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/80 ring-1 ring-black/5">
+                    <p.icon className="h-7 w-7 text-primary" />
+                  </div>
+                  <span className="text-sm font-bold tracking-[0.14em] text-black/30">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="mb-3 text-[26px] font-semibold tracking-tight text-[#111111]">{p.title}</h3>
+                <p className="text-base font-medium leading-relaxed text-black/70">{p.desc}</p>
               </div>
             ))}
-            <div className="flex flex-col justify-between rounded-[24px] bg-black p-6 text-white lg:col-span-2">
-              <h3 className="text-lg font-semibold leading-snug tracking-tight">
+            <div className="flex min-h-[260px] flex-col justify-between rounded-[1.75rem] bg-black p-9 text-white transition-transform duration-500 hover:scale-[1.02]">
+              <h3 className="text-[26px] font-semibold leading-snug tracking-tight">
                 Sound like your kind of place?
               </h3>
-              <a href="#roles" className="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-white">
-                Browse open roles <ArrowRight size={16} />
+              <a href="#roles" className="mt-8 inline-flex items-center gap-2 text-base font-semibold text-white">
+                Browse open roles <ArrowRight size={17} />
               </a>
             </div>
           </div>

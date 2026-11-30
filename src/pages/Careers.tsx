@@ -10,6 +10,7 @@ import Benefits from "@/components/careers/Benefits";
 import OpenRoles from "@/components/careers/OpenRoles";
 import EarlyTalent from "@/components/careers/EarlyTalent";
 import CareersCTA from "@/components/careers/CareersCTA";
+import NoRoleCTA from "@/components/careers/NoRoleCTA";
 
 function Divider() {
   return (
@@ -47,6 +48,7 @@ export default function Careers() {
       <EarlyTalent />
       <Divider />
       <CareersCTA />
+      <NoRoleCTA />
       <Footer />
     </main>
   );

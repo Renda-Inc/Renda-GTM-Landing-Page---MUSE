@@ -59,15 +59,6 @@ function H2({ children, light = false }: { children: React.ReactNode; light?: bo
   );
 }
 
-function Bullet({ children }: { children: React.ReactNode }) {
-  return (
-    <li className="flex items-start gap-3 text-black/70 font-medium text-[15px] md:text-base leading-relaxed">
-      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-      <span>{children}</span>
-    </li>
-  );
-}
-
 const philosophyCards = [
   { image: lifestyleStudying, title: "Interpret, don't just display.", desc: "Read meaning from financial activity, not just list it." },
   { image: lifestyleCreativeHobby, title: "Surface meaning from patterns.", desc: "Find what matters in the data you already have." },

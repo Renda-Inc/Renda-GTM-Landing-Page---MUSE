@@ -1,33 +1,22 @@
 import type { ReactNode } from "react";
 import {
-  ArrowRight,
   ArrowUpRight,
   Bell,
-  CreditCard,
-  Globe2,
-  Landmark,
-  LineChart,
   PiggyBank,
   Plane,
   Repeat,
   ShieldCheck,
   Sparkles,
-  TrendingUp,
-  Wallet,
   Zap,
 } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
 import rendaLogoOrange from "@/assets/renda-logo-orange.png";
 import rendaLogoWhite from "@/assets/renda-logo-white.png";
 import heroLifestyle from "@/assets/hero-lifestyle.jpg";
-import financeUi from "@/assets/new-finance-ui.jpg";
-import tapPay from "@/assets/new-tap-pay.jpg";
 import phoneStreet from "@/assets/new-phone-street.jpg";
-import businessDashboard from "@/assets/business-dashboard.jpg";
 import cafeLaptop from "@/assets/lifestyle-cafe-laptop.jpg";
 import friendsCooking from "@/assets/lifestyle-friends-cooking.jpg";
 import beach from "@/assets/lifestyle-beach.jpg";
-import cardFront from "@/assets/card-front.png";
 
 /* ------------------------------------------------------------------ */
 /* Sample page: concept homepage redesign, for review only.            */

@@ -18,8 +18,6 @@ import financeUi from "@/assets/new-finance-ui.jpg";
 import cardFront from "@/assets/card-front.png";
 import tapPay from "@/assets/new-tap-pay.jpg";
 import businessDashboard from "@/assets/business-dashboard.jpg";
-import lifestyleCafe from "@/assets/lifestyle-cafe-laptop.jpg";
-import lifestyleStudying from "@/assets/lifestyle-studying.jpg";
 import lifestyleHobby from "@/assets/lifestyle-creative-hobby.jpg";
 import lifestyleCooking from "@/assets/lifestyle-friends-cooking.jpg";
 import lifestyleBeach from "@/assets/lifestyle-beach.jpg";
@@ -214,53 +212,6 @@ export function EverythingInOnePlace() {
     </section>
   );
 }
-
-/* ─── 1. Smart Accounts ─── */
-const accountCards = [
-  {
-    name: "SmartSpend",
-    desc: "Your everyday account, with spending that explains itself.",
-    img: lifestyleCafe,
-  },
-  {
-    name: "SenseSave",
-    desc: "Savings that move on their own, guided by what you can actually spare.",
-    img: lifestyleStudying,
-  },
-];
-
-export function SmartAccounts() {
-  /* Rendered on Personal Banking under its own Smart Accounts section
-     (moved from Home 2026-11-29). Header block removed at the user's direction:
-     just the two photo cards, their text on a liquid glass panel at the bottom
-     of each photo, Finora-notification style. */
-  return (
-    <section className="pb-16 lg:pb-20">
-      <Fade className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-          {accountCards.map((a) => (
-            <div key={a.name} className="relative rounded-3xl overflow-hidden group">
-              <img
-                src={a.img}
-                alt={`${a.name} account`}
-                className="w-full h-[408px] lg:h-[528px] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-              <div className="absolute inset-x-4 bottom-4 lg:inset-x-5 lg:bottom-5 rounded-[24px] bg-black/30 p-6 lg:p-7 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.5)] ring-1 ring-white/25 backdrop-blur-xl">
-                <h3 className="text-2xl lg:text-[26px] font-semibold tracking-tight text-white">
-                  {a.name}
-                </h3>
-                <p className="mt-2 text-base font-medium leading-relaxed text-white/85">{a.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Fade>
-    </section>
-  );
-}
-
 
 /* ─── 5. Banking that thinks ahead (conversation UI) ─── */
 const chat = [

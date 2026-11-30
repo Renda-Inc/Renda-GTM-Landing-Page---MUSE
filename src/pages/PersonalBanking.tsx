@@ -8,15 +8,11 @@ import {
   Wallet,
   TrendingDown,
   Sliders,
-  Bell,
   Sparkles,
   Zap,
   Tag,
   Eye,
-  Target,
   PiggyBank,
-  Banknote,
-  ShieldCheck,
 } from "lucide-react";
 import { siteLink } from "@/lib/site-link";
 import heroLifestyle from "@/assets/hero-lifestyle.jpg";
@@ -26,7 +22,6 @@ import lifestyleStudying from "@/assets/lifestyle-studying.jpg";
 import cardInHand from "@/assets/card-in-hand.png.asset.json";
 import interacEtransfer from "@/assets/interac-etransfer.jpg";
 import { CardFace, cardVariants } from "@/components/landing/CardShowcase";
-import { SmartAccounts as HomeSmartAccounts } from "@/components/home/HomeSections";
 
 
 const SF_FONT =
@@ -249,9 +244,6 @@ export default function PersonalBanking() {
           </div>
         </Fade>
       </section>
-
-      {/* Home page Smart Accounts section, moved here 2026-11-29 so the two can be compared */}
-      <HomeSmartAccounts />
 
       <Divider />
 

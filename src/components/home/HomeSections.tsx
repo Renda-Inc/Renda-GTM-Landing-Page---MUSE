@@ -230,23 +230,14 @@ const accountCards = [
 ];
 
 export function SmartAccounts() {
+  /* Rendered on Personal Banking under its own Smart Accounts section
+     (moved from Home 2026-11-29). Header block removed at the user's direction:
+     just the two photo cards, their text on a liquid glass panel at the bottom
+     of each photo, Finora-notification style. */
   return (
-    <section className="py-16 lg:py-20">
+    <section className="pb-16 lg:pb-20">
       <Fade className="max-w-7xl mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto">
-          <Eyebrow>Smart Accounts</Eyebrow>
-          <H2>Your money shouldn't just sit there.</H2>
-          <p className="mt-6 text-base md:text-lg font-medium leading-relaxed text-black">
-            SmartSpend and SenseSave help you understand where your money is going, surface
-            meaningful insights, and support better financial decisions.
-          </p>
-
-          <div className="mt-10">
-            <ProtectionSticker />
-          </div>
-        </div>
-
-        <div className="mt-14 grid md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
           {accountCards.map((a) => (
             <div key={a.name} className="relative rounded-3xl overflow-hidden group">
               <img
@@ -255,12 +246,12 @@ export function SmartAccounts() {
                 className="w-full h-[408px] lg:h-[528px] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-transparent" />
-              <div className="absolute top-0 left-0 p-7 lg:p-9 max-w-[85%]">
-                <h3 className="text-2xl lg:text-3xl font-semibold tracking-tight text-white">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+              <div className="absolute inset-x-4 bottom-4 lg:inset-x-5 lg:bottom-5 rounded-[24px] bg-black/30 p-6 lg:p-7 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.5)] ring-1 ring-white/25 backdrop-blur-xl">
+                <h3 className="text-2xl lg:text-[26px] font-semibold tracking-tight text-white">
                   {a.name}
                 </h3>
-                <p className="mt-3 text-base font-medium leading-relaxed text-white/80">{a.desc}</p>
+                <p className="mt-2 text-base font-medium leading-relaxed text-white/85">{a.desc}</p>
               </div>
             </div>
           ))}

@@ -10,7 +10,6 @@ import ScrollToTop from "./components/ScrollToTop";
 // Pages are loaded on demand so each route ships as its own chunk
 // instead of one large bundle for the whole site.
 const Index = lazy(() => import("./pages/Index"));
-const Sample = lazy(() => import("./pages/Sample"));
 const About = lazy(() => import("./pages/About"));
 const Careers = lazy(() => import("./pages/Careers"));
 const PersonalBanking = lazy(() => import("./pages/PersonalBanking"));
@@ -30,13 +29,11 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
-// Geist header treatment applies site-wide except on the Sample
-// concept pages, which keep their own typography.
+// Geist header treatment applies site-wide.
 function HeaderFontScope() {
   const { pathname } = useLocation();
   useEffect(() => {
-    const isSample = pathname.startsWith("/sample");
-    document.body.classList.toggle("geist-headers", !isSample);
+    document.body.classList.toggle("geist-headers", true);
     document.body.classList.toggle("route-home", pathname === "/");
     return () => {
       document.body.classList.remove("geist-headers", "route-home");
@@ -60,7 +57,6 @@ const App = () => (
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/sample" element={<Sample />} />
             <Route path="/about" element={<About />} />
             <Route path="/careers" element={<Careers />} />
             <Route path="/personal-banking" element={<PersonalBanking />} />

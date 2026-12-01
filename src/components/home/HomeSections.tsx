@@ -215,9 +215,9 @@ export function EverythingInOnePlace() {
   );
 }
 
-/* ─── 5. Banking that thinks ahead (Sample phone) ─── */
-/* The phone composition from the Sample page hero: the Alfie phone with
-   its floating SenseSave goal and subscription cards. */
+/* ─── 5. Banking that thinks ahead (phone) ─── */
+/* The Alfie phone with its floating SenseSave goal and subscription
+   cards. */
 function ProactivePhone() {
   return (
     <div className="relative mx-auto w-fit">

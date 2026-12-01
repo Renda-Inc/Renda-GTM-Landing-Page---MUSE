@@ -143,7 +143,6 @@
 
 /* Geist headers (Loop page treatment), site-wide from 2026-11-17.
    Body headers at 500, page hero h1s at 600, Home hero at 700.
-   Sample concept pages are excluded (route check in App.tsx).
    Kept outside @layer base so the selectors are not nested under body. */
 body.geist-headers h1,
 body.geist-headers h2,

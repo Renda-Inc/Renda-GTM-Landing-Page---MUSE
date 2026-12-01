@@ -11,6 +11,8 @@ import {
   Repeat,
   Landmark,
   ArrowRight,
+  Bell,
+  Zap,
 } from "lucide-react";
 import { useFadeIn } from "@/hooks/use-fade-in";
 import { siteLink } from "@/lib/site-link";
@@ -213,41 +215,85 @@ export function EverythingInOnePlace() {
   );
 }
 
-/* ─── 5. Banking that thinks ahead (conversation UI) ─── */
-const chat = [
-  { from: "alfie", text: "Heads up: your Fizz bill of $68 lands Thursday, two days before payday." },
-  { from: "user", text: "Can I still afford dinner out this weekend?" },
-  { from: "alfie", text: "Yes. After bills you have $214 free. Dining out usually runs you $60." },
-  { from: "alfie", text: "Also, your streaming bundle quietly went up $4 this month." },
-];
+/* ─── 5. Banking that thinks ahead (Sample phone) ─── */
+/* The phone composition from the Sample page hero: the Alfie phone with
+   its floating SenseSave goal and subscription cards. */
+function ProactivePhone() {
+  return (
+    <div className="relative mx-auto w-fit">
+      <div className="relative mx-auto w-[300px] shrink-0 rounded-[44px] border border-black/10 bg-white p-3 shadow-[0_40px_80px_-24px_rgba(23,16,8,0.35)] sm:w-[320px]">
+        <div className="rounded-[34px] bg-[#FAF7F1] px-5 pb-6 pt-5">
+          <div className="flex items-center justify-between">
+            <p className="text-[13px] font-medium text-[#171008]/50">Everyday account</p>
+            <Bell size={16} className="text-[#171008]/40" />
+          </div>
+          <p className="mt-1 text-[34px] font-bold leading-none tracking-tight text-[#171008]">$4,280.12</p>
+          <p className="mt-2 text-[13px] text-[#171008]/50">CAD · USD $612.40</p>
+
+          <div className="mt-5 rounded-3xl bg-white p-4 shadow-[0_10px_30px_-12px_rgba(23,16,8,0.18)]">
+            <div className="flex items-center gap-2.5">
+              <span
+                className="flex h-8 w-8 items-center justify-center rounded-full text-white"
+                style={{ background: "linear-gradient(135deg, #00F6FF, #03484B)" }}
+              >
+                <Sparkles size={15} />
+              </span>
+              <p className="text-[13px] font-semibold text-[#171008]">Alfie</p>
+              <span className="ml-auto rounded-full bg-[#03484B]/[0.07] px-2 py-0.5 text-[11px] font-medium text-[#03484B]">
+                Insight
+              </span>
+            </div>
+            <p className="mt-3 text-[14px] leading-relaxed text-[#171008]/80">
+              Rent is due Friday and you are covered. Move $150 to SenseSave and you still finish the month ahead.
+            </p>
+            <div className="mt-3 flex gap-2">
+              <span className="cursor-pointer rounded-full bg-[#171008] px-3.5 py-1.5 text-[12px] font-semibold text-white">
+                Move it
+              </span>
+              <span className="cursor-pointer rounded-full bg-[#171008]/[0.06] px-3.5 py-1.5 text-[12px] font-semibold text-[#171008]">
+                Why?
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-4 space-y-3 px-1">
+            {[
+              { label: "Interac e-Transfer from Maya", amount: "+$85.00", icon: Repeat },
+              { label: "Tap to pay · Grocery", amount: "-$42.18", icon: Zap },
+              { label: "SenseSave round-up", amount: "-$0.82", icon: PiggyBank },
+            ].map((row) => (
+              <div key={row.label} className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#171008]/[0.05] text-[#171008]/60">
+                  <row.icon size={15} />
+                </span>
+                <p className="flex-1 truncate text-[13px] font-medium text-[#171008]/80">{row.label}</p>
+                <p className="text-[13px] font-semibold text-[#171008]">{row.amount}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute -left-4 top-10 hidden rounded-2xl bg-white px-4 py-3 shadow-[0_20px_40px_-16px_rgba(23,16,8,0.3)] sm:block lg:-left-10">
+        <p className="text-[12px] font-medium text-[#171008]/50">SenseSave goal</p>
+        <p className="text-[15px] font-bold text-[#171008]">Japan trip · 68%</p>
+        <div className="mt-2 h-1.5 w-36 overflow-hidden rounded-full bg-[#171008]/[0.08]">
+          <div className="h-full w-[68%] rounded-full bg-[#EB8F00]" />
+        </div>
+      </div>
+      <div className="absolute -right-2 bottom-14 hidden rounded-2xl bg-[#171008] px-4 py-3 text-white shadow-xl sm:block lg:-right-6">
+        <p className="text-[12px] text-white/60">Subscription spotted</p>
+        <p className="text-[15px] font-semibold">Unused for 3 months · $14.99/mo</p>
+      </div>
+    </div>
+  );
+}
 
 export function ThinkAhead() {
   return (
     <section className="py-16 lg:py-20">
       <Fade className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
-          <div className="order-last lg:order-first rounded-xl bg-[#F6F5F2] p-8 lg:p-10">
-            <div className="space-y-3">
-              {chat.map((m, i) => (
-                <div key={i} className={`flex ${m.from === "user" ? "justify-end" : "justify-start"}`}>
-                  <div
-                    className={`max-w-[80%] rounded-2xl px-5 py-3.5 text-sm md:text-base font-medium leading-relaxed ${
-                      m.from === "user"
-                        ? "bg-[#111111] text-white rounded-br-md"
-                        : "bg-white text-black/75 rounded-bl-md shadow-sm"
-                    }`}
-                  >
-                    {m.text}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 flex items-center gap-2 text-sm text-black/50 font-medium">
-              <Sparkles className="w-4 h-4 text-[#EB8F00]" />
-              Alfie, always one step ahead
-            </div>
-          </div>
-
           <div>
             <Eyebrow>Proactive intelligence</Eyebrow>
             <H2>Banking that thinks ahead.</H2>
@@ -256,11 +302,14 @@ export function ThinkAhead() {
               attention, from upcoming bills to unusual spending and opportunities to save.
             </Body>
           </div>
+
+          <ProactivePhone />
         </div>
       </Fade>
     </section>
   );
 }
+
 
 /* ─── 6. Meet Alfie: editorial panels ─── */
 const alfiePanels = [

@@ -31,14 +31,12 @@ const eras: Era[] = [
 
 export default function FutureOfBanking() {
   const [step, setStep] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused) return;
     if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setStep((s) => (s + 1) % eras.length), 3400);
+    const id = setInterval(() => setStep((s) => (s + 1) % eras.length), 7000);
     return () => clearInterval(id);
-  }, [paused]);
+  }, []);
 
   const active = eras[step];
 
@@ -46,8 +44,6 @@ export default function FutureOfBanking() {
     <section
       className="relative w-full overflow-hidden py-16 lg:py-24"
       style={{ fontFamily: SF_FONT }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
     >
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div className="text-center">

@@ -6,26 +6,29 @@ import newUi from "@/assets/new-finance-ui.jpg";
 const SF_FONT =
   '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", system-ui, "Helvetica Neue", Arial, sans-serif';
 
-type Era = { label: string; src: string; alt: string; caption: string };
+type Era = { label: string; src: string; alt: string; caption: string; year: string };
 
 const eras: Era[] = [
   {
     label: "Old Banking",
     src: oldBranch,
     alt: "Traditional bank branch",
-    caption: "Branches, paper and queues.",
+    caption: "Branches, paper and queues. You went to the bank, on its hours.",
+    year: "Then",
   },
   {
     label: "Digital Banking",
     src: newTap,
     alt: "Paying by phone at a cafe",
-    caption: "Banking moved to your phone.",
+    caption: "Banking moved to your phone. Faster, but still waiting on you to ask.",
+    year: "Next",
   },
   {
     label: "Intelligent Banking",
     src: newUi,
     alt: "A clean intelligent finance interface",
-    caption: "Now banking thinks ahead, with Alfie inside.",
+    caption: "Now banking thinks ahead, with Alfie inside. This is the one we are building.",
+    year: "Now",
   },
 ];
 
@@ -36,11 +39,9 @@ export default function FutureOfBanking() {
   useEffect(() => {
     if (paused) return;
     if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setStep((s) => (s + 1) % eras.length), 3400);
+    const id = setInterval(() => setStep((s) => (s + 1) % eras.length), 3600);
     return () => clearInterval(id);
   }, [paused]);
-
-  const active = eras[step];
 
   return (
     <section
@@ -51,18 +52,9 @@ export default function FutureOfBanking() {
     >
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div className="text-center">
-          <div className="relative h-8 mb-6" aria-live="polite">
-            {eras.map((era, i) => (
-              <span
-                key={era.label}
-                className={`absolute inset-x-0 top-0 text-[15px] font-semibold tracking-[0.08em] text-brand-orange transition-all duration-700 ease-in-out ${
-                  step === i ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-                }`}
-              >
-                {era.label}
-              </span>
-            ))}
-          </div>
+          <p className="text-[15px] font-semibold tracking-[0.08em] text-brand-orange mb-6">
+            Then, next, now
+          </p>
           <h2 className="text-4xl lg:text-6xl font-semibold tracking-tight text-black/85 leading-tight">
             The Future of Banking
           </h2>
@@ -71,43 +63,88 @@ export default function FutureOfBanking() {
           </p>
         </div>
 
-        <div className="relative mt-12 lg:mt-16 overflow-hidden rounded-[2rem] shadow-xl aspect-[4/3] md:aspect-[16/9] bg-black/5">
+        {/* Design 3: three era panels, the active one expands */}
+        <div className="mt-12 lg:mt-16 flex flex-col md:flex-row gap-3 md:h-[560px]">
+          {eras.map((era, i) => {
+            const isActive = step === i;
+            return (
+              <button
+                key={era.label}
+                type="button"
+                onClick={() => setStep(i)}
+                onMouseEnter={() => setStep(i)}
+                aria-pressed={isActive}
+                aria-label={era.label}
+                className={`group relative overflow-hidden rounded-[1.75rem] text-left shadow-sm transition-all duration-[1100ms] ease-in-out h-[240px] md:h-auto ${
+                  isActive ? "md:flex-[3.4] flex-none" : "md:flex-[1] flex-none"
+                }`}
+              >
+                <img
+                  src={era.src}
+                  alt={era.alt}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1100ms] ease-in-out ${
+                    isActive ? "grayscale-0 scale-105" : "grayscale scale-100"
+                  }`}
+                />
+                <div
+                  className={`absolute inset-0 transition-colors duration-[1100ms] ${
+                    isActive
+                      ? "bg-gradient-to-t from-black/70 via-black/15 to-transparent"
+                      : "bg-black/35"
+                  }`}
+                />
+
+                {/* Collapsed label, vertical on desktop */}
+                <span
+                  className={`absolute left-5 top-5 text-white/90 text-sm font-semibold tracking-[0.08em] transition-opacity duration-500 hidden md:block ${
+                    isActive ? "opacity-0" : "opacity-100 [writing-mode:vertical-rl]"
+                  }`}
+                >
+                  {era.label}
+                </span>
+                <span
+                  className={`absolute left-5 top-5 text-white/90 text-sm font-semibold tracking-[0.08em] transition-opacity duration-500 md:hidden ${
+                    isActive ? "opacity-0" : "opacity-100"
+                  }`}
+                >
+                  {era.label}
+                </span>
+
+                {/* Active content */}
+                <span
+                  className={`absolute inset-x-0 bottom-0 p-6 md:p-8 transition-all duration-700 ${
+                    isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
+                  }`}
+                >
+                  <span className="block text-[13px] font-semibold tracking-[0.14em] text-white/70 uppercase">
+                    {era.year}
+                  </span>
+                  <span className="block mt-2 text-2xl md:text-3xl font-semibold text-white">
+                    {era.label}
+                  </span>
+                  <span className="block mt-2 max-w-md text-base md:text-lg font-medium text-white/85">
+                    {era.caption}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-6 flex items-center justify-center gap-2" aria-label="Banking eras">
           {eras.map((era, i) => (
-            <img
+            <button
               key={era.label}
-              src={era.src}
-              alt={era.alt}
-              loading={i === 0 ? "eager" : "lazy"}
-              aria-hidden={step !== i}
-              className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1400ms] ease-in-out ${
-                step === i ? "opacity-100 scale-105" : "opacity-0 scale-100"
+              type="button"
+              aria-label={era.label}
+              aria-pressed={step === i}
+              onClick={() => setStep(i)}
+              className={`h-2 rounded-full transition-all duration-700 ${
+                step === i ? "w-10 bg-black/70" : "w-4 bg-black/20 hover:bg-black/40"
               }`}
             />
           ))}
-
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent p-6 md:p-8 pt-16">
-            <p
-              key={active.label}
-              className="text-white text-lg md:text-2xl font-medium text-center"
-            >
-              {active.caption}
-            </p>
-            <div className="mt-5 flex items-center justify-center gap-2" role="tablist" aria-label="Banking eras">
-              {eras.map((era, i) => (
-                <button
-                  key={era.label}
-                  type="button"
-                  role="tab"
-                  aria-selected={step === i}
-                  aria-label={era.label}
-                  onClick={() => setStep(i)}
-                  className={`h-2 rounded-full transition-all duration-700 ${
-                    step === i ? "w-10 bg-white" : "w-4 bg-white/40 hover:bg-white/70"
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </section>

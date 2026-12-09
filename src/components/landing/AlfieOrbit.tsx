@@ -161,11 +161,7 @@ export default function AlfieOrbit() {
             <span className="font-semibold text-white">{activeSat.title}. </span>
             {activeSat.desc}
           </p>
-        ) : (
-          <p className="text-base font-medium leading-relaxed text-white/50">
-            Everything Renda, revolving around Alfie. Hover or tap a part of the system.
-          </p>
-        )}
+) : null}
       </div>
     </div>
   );

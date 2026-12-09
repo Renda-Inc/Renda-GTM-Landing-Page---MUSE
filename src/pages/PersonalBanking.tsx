@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
-import AlfieStreams from "@/components/landing/AlfieStreams";
+import AlfieFeed from "@/components/landing/AlfieFeed";
 import { useFadeIn } from "@/hooks/use-fade-in";
 import {
   Wallet,
@@ -490,7 +490,7 @@ export default function PersonalBanking() {
             One intelligent system. Total financial clarity.
           </h2>
 
-          <AlfieStreams />
+          <AlfieFeed />
 
           <p className="mt-12 text-base md:text-lg text-white/80 font-medium leading-relaxed max-w-2xl mx-auto">
             Every Renda experience is connected through Alfie, giving you one intelligent system
